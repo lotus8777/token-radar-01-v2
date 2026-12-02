@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar v2 — fitted values, launch odds, costed farm verdicts</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <p class="kicker">Token Radar v2 · fitted on the snapshot's traded tokens</p>
+    <h1>Pre-token protocols, priced like the ones that already trade</h1>
+    <p class="lede">Implied value comes from a log-log fit of market cap on TVL over the snapshot's traded tokens — every extra term kept only if it survived two held-out tests. Each row also carries launch odds from its same-age peers, a P10–P90 range, and a farm verdict net of gas and the cost of locked capital.</p>
+    <div class="strip" id="strip"></div>
+    <p class="src" id="src"></p>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="tabs" aria-label="Views">
+    <a href="#/board" id="tab-board">Ranked board</a>
+    <a href="#/method" id="tab-method">Method &amp; tests</a>
+    <a href="#/lanes" id="tab-lanes">All 758 in lanes</a>
+  </nav>
+  <section class="controls" id="controls" aria-label="Filter the board">
+    <label>Search <input id="q" type="search" placeholder="Name or slug" autocomplete="off"></label>
+    <label>Category <select id="cat"></select></label>
+    <label>Verdict <select id="verdict"><option value="">All verdicts</option><option>FARM</option><option>THIN</option><option>SKIP</option></select></label>
+    <label>Chain <select id="chain"></select></label>
+    <label class="chk"><input id="wl" type="checkbox"> Watchlist only</label>
+  </section>
+  <p class="count" id="count" aria-live="polite"></p>
+  <section id="view" aria-live="polite"></section>
+  <section id="detail" aria-label="Protocol detail"></section>
+</main>
+<footer class="wrap">
+  <h2>How to read this</h2>
+  <p>Implied value is this radar's claim, priced from the snapshot's own traded tokens; it is not a promise that a token launches, or when, or at what price. “Records no token” is DefiLlama's record, not proof. P(token) is the share of same-age peers that already trade — a base rate, not a forecast for any one protocol. Farm verdicts assume 1% of implied value reaches early farmers, split across a participant proxy, less gas and 4%/yr on locked capital. Check each protocol's own pages before putting money in, and never pay to claim.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
